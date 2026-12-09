@@ -18,7 +18,7 @@ def versao(cmd: list[str]) -> str | None:
     if shutil.which(cmd[0]) is None:
         return None
     try:
-        saida = subprocess.run(cmd, capture_output=True, text=True, timeout=20, shell=sys.platform == "win32")
+        saida = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=20, shell=sys.platform == "win32")
     except Exception:
         return None
     texto = (saida.stdout or saida.stderr).strip().splitlines()
