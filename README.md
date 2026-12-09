@@ -22,7 +22,7 @@ uv --version
 
 ## 2. Clonar o repositório
 ```powershell
-git clone https://github.com/<seu-usuario>/workshop-python-uv.git
+git clone https://github.com/GiovanaFerreira23/workshop-python-uv.git
 cd workshop-python-uv
 ```
 
