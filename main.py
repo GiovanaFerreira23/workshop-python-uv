@@ -1,11 +1,48 @@
+"""Verifica se a máquina está pronta para o workshop de SDD com Spec Kit."""
+
+import shutil
+import subprocess
 import sys
 
-import pandas as pd
+FERRAMENTAS = [
+    ("uv", ["uv", "--version"], True),
+    ("Spec Kit (specify)", ["specify", "--help"], True),
+    ("Git", ["git", "--version"], True),
+    ("PHP (XAMPP)", ["php", "--version"], False),
+    ("Composer", ["composer", "--version"], False),
+    ("Node.js", ["node", "--version"], False),
+]
+
+
+def versao(cmd: list[str]) -> str | None:
+    if shutil.which(cmd[0]) is None:
+        return None
+    try:
+        saida = subprocess.run(cmd, capture_output=True, text=True, timeout=20, shell=sys.platform == "win32")
+    except Exception:
+        return None
+    texto = (saida.stdout or saida.stderr).strip().splitlines()
+    return texto[0][:60] if texto else "instalado"
 
 
 def main() -> None:
-    print(f"Python {sys.version.split()[0]} | pandas {pd.__version__}")
-    print("Ambiente OK")
+    faltando = []
+    py = sys.version_info
+    ok_py = py >= (3, 11)
+    print(f"{'[OK]' if ok_py else '[FALTA]':<8}Python {py.major}.{py.minor}.{py.micro} (mínimo 3.11)")
+    if not ok_py:
+        faltando.append("Python 3.11+")
+
+    for nome, cmd, obrigatorio in FERRAMENTAS:
+        v = versao(cmd)
+        if v:
+            print(f"{'[OK]':<8}{nome}: {v}")
+        else:
+            print(f"{'[FALTA]' if obrigatorio else '[AVISO]':<8}{nome}: não encontrado")
+            faltando.append(nome)
+
+    print()
+    print("Ambiente OK" if not faltando else "Instale/confira: " + ", ".join(faltando))
 
 
 if __name__ == "__main__":

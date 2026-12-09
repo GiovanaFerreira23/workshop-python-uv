@@ -1,9 +1,7 @@
 [project]
 name = "workshop-python-uv"
-version = "0.1.0"
-description = "Ambiente base do workshop com uv"
+version = "0.2.0"
+description = "Apoio do workshop de SDD com GitHub Spec Kit"
 readme = "README.md"
-requires-python = ">=3.12"
-dependencies = [
-    "pandas>=2.2",
-]
+requires-python = ">=3.11"
+dependencies = []
