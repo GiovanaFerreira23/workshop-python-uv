@@ -22,7 +22,9 @@ def versao(cmd: list[str]) -> str | None:
     except Exception:
         return None
     texto = (saida.stdout or saida.stderr).strip().splitlines()
-    return texto[0][:60] if texto else "instalado"
+    linha = texto[0][:60] if texto else ""
+    # Algumas ferramentas (ex.: specify) começam com um logo em caracteres especiais
+    return linha if linha and linha.isascii() else "instalado"
 
 
 def main() -> None:
