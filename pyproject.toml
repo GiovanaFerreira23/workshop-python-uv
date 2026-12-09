@@ -1,7 +1,7 @@
 [project]
 name = "workshop-python-uv"
 version = "0.2.0"
-description = "Apoio do workshop de SDD com GitHub Spec Kit"
+description = "Apoio do workshop de SDD com GitHub Spec Kit (SQLite)"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []
